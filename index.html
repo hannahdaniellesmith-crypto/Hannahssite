@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hannah's Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Hannah's Hub</h1>
+        <p>Your private space for memories, plans, ideas, and fun.</p>
+      </div>
+      <button id="theme-toggle" aria-label="Toggle theme">🌙 Theme</button>
+    </header>
+
+    <main class="layout">
+      <aside class="panel nav-panel">
+        <h2>Sections</h2>
+        <nav id="section-nav"></nav>
+      </aside>
+
+      <section class="panel content-panel">
+        <article class="module" id="dashboard" data-title="Dashboard">
+          <span class="kicker">🌸 Cozy Dashboard</span>
+          <h2>Welcome</h2>
+          <p>
+            This site is designed to grow with you over time. Start with journaling,
+            notes, calendar planning, recipes, and game ideas. Keep personal entries
+            private in your password-protected vault.
+          </p>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="inline-form">
+            <button id="load-demo-btn" type="button">✨ Load Demo Data</button>
+            <button id="clear-all-btn" type="button">🧹 Clear All Data</button>
+          </div>
+        </article>
+
+        <article class="module" id="journal" data-title="Journal + Photos">
+          <span class="kicker">🩷 Memory Corner</span>
+          <h2>Journal + Photos</h2>
+          <form id="journal-form" class="stack">
+            <label>
+              Journal entry
+              <textarea id="journal-text" rows="4" placeholder="What happened today?"></textarea>
+            </label>
+            <label>
+              Add a photo
+              <input id="journal-photo" type="file" accept="image/*" />
+            </label>
+            <label>
+              Visibility
+              <select id="journal-visibility">
+                <option value="public">Public</option>
+                <option value="private">Private (requires password)</option>
+              </select>
+            </label>
+            <button type="submit">Save entry</button>
+          </form>
+          <p class="meta-note">Public journal entries:</p>
+          <div id="journal-list" class="entry-list"></div>
+        </article>
+
+        <article class="module" id="notes" data-title="Quick Notes">
+          <span class="kicker">📝 Quick Capture</span>
+          <h2>Quick Notes</h2>
+          <form id="note-form" class="stack">
+            <input id="note-title" type="text" placeholder="Note title" required />
+            <textarea id="note-text" rows="3" placeholder="Write a quick note..."></textarea>
+            <label>
+              Visibility
+              <select id="note-visibility">
+                <option value="public">Public</option>
+                <option value="private">Private (requires password)</option>
+              </select>
+            </label>
+            <button type="submit">Save note</button>
+          </form>
+          <p class="meta-note">Public notes:</p>
+          <div id="note-list" class="entry-list"></div>
+        </article>
+
+        <article class="module" id="calendar" data-title="Calendar">
+          <span class="kicker">📅 Planning</span>
+          <h2>Calendar Planner</h2>
+          <form id="event-form" class="inline-form">
+            <input id="event-date" type="date" required />
+            <input id="event-title" type="text" placeholder="Event title" required />
+            <button type="submit">Add</button>
+          </form>
+          <ul id="event-list" class="item-list"></ul>
+        </article>
+
+        <article class="module" id="recipes" data-title="Recipes">
+          <span class="kicker">🍓 Kitchen Notes</span>
+          <h2>Recipes</h2>
+          <form id="recipe-form" class="stack">
+            <input id="recipe-name" type="text" placeholder="Recipe name" required />
+            <textarea id="recipe-notes" rows="3" placeholder="Ingredients + steps"></textarea>
+            <button type="submit">Save recipe</button>
+          </form>
+          <div id="recipe-list" class="entry-list"></div>
+        </article>
+
+        <article class="module" id="games" data-title="Games & Apps">
+          <span class="kicker">🎀 Ideas Lab</span>
+          <h2>Games & App Ideas</h2>
+          <p>Track game ideas for you and Noah, plus mini-apps to build later.</p>
+          <form id="idea-form" class="inline-form">
+            <select id="idea-type">
+              <option value="Game">Game</option>
+              <option value="App">App</option>
+            </select>
+            <input id="idea-text" type="text" placeholder="Idea title" required />
+            <button type="submit">Add idea</button>
+          </form>
+          <ul id="idea-list" class="item-list"></ul>
+
+          <div class="mini-game">
+            <h3>Mini Game: Guess the Number</h3>
+            <p>Pick a number between 1 and 20.</p>
+            <form id="guess-form" class="inline-form">
+              <input id="guess-input" type="number" min="1" max="20" required />
+              <button type="submit">Guess</button>
+            </form>
+            <p id="guess-result"></p>
+          </div>
+        </article>
+
+        <article class="module" id="private-vault" data-title="Private Vault">
+          <span class="kicker">🔐 Townes Vault</span>
+          <h2>Private Section</h2>
+          <p class="meta-note">Private journal entries and private notes only appear after password unlock.</p>
+
+          <form id="private-login-form" class="inline-form">
+            <input id="private-password" type="password" placeholder="Enter password" required />
+            <button type="submit">Unlock</button>
+            <button type="button" id="private-lock-btn">Lock</button>
+          </form>
+          <p id="private-status" class="meta-note" aria-live="polite">Vault is locked.</p>
+
+          <div id="private-content" class="hidden">
+            <h3>Private Journal Entries</h3>
+            <div id="private-journal-list" class="entry-list"></div>
+
+            <h3>Private Notes</h3>
+            <div id="private-note-list" class="entry-list"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
